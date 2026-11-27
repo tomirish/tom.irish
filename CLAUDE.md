@@ -198,7 +198,7 @@ pytest is at `.venv/bin/pytest` — run `python3 -m venv .venv && .venv/bin/pip 
 ---
 
 ## Backlog
-- See `todo.md`
+- See `### tom.irish` in `~/github/claude.agent/todo.md` (the one todo list for every repo)
 
 ---
 
