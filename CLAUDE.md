@@ -4,12 +4,6 @@ This file is committed to a public repo. Keep it free of credentials, vault name
 
 ---
 
-## Session start
-When working in this repo, the global MEMORY.md is not auto-loaded. Read it manually at the start of each session from your Claude project memory directory.
-Then read any topic files referenced in it — they contain important context.
-
----
-
 ## What this repo represents
 
 **Philosophy:** *"Overengineered by design, built on DevSecOps principles. The pipeline is the CMS."* The complexity is intentional — `resume.md` is the only file edited by hand, the pipeline handles everything else. The site itself is intentionally minimal: a clean single-page design that signals reliability and empathy over flash.
@@ -20,21 +14,12 @@ Then read any topic files referenced in it — they contain important context.
 
 ---
 
-## How Tom likes to work
+## Quality bar
 
-**Focused and done right** — stay on the task at hand; don't add scope. But within the task, do it properly — no shortcuts, no hacks, no half-measures.
-
-- Don't add features, abstractions, or error handling that the task doesn't require
-- Build what's needed correctly; don't design for requirements that don't exist yet
-- No dead code, no stale comments, no debugging artifacts
-- Keep styling consistent with whatever's already in the file (indentation, naming, quote style, etc.)
-- If something is unused, delete it — don't rename it or add a comment saying it was removed
-
-**When in doubt, talk first** — if something is unclear, uncertain, or has multiple valid approaches, stop and discuss before making changes. Never guess on a live repo.
-
-**Main branch is live** — be confident before pushing. Tom monitors deploys and gets alerts on failure — no need to babysit every push.
-
-**Quality matters** — this is a personal website and resume, which means it's a direct reflection of Tom's professionalism. It should work correctly, look polished, and have no bugs. "Good enough" isn't the bar — it should be the best we can make it. Run tests, validate, and verify before considering anything done.
+This is a personal website and resume, a direct reflection of Tom's professionalism. It should
+work correctly, look polished and have no bugs: "good enough" isn't the bar. Run tests, validate
+and verify before considering anything done. Main is live: be confident before pushing (Tom gets
+deploy alerts, so no need to babysit a push). How we work in general is in the network charter.
 
 ---
 
@@ -194,19 +179,6 @@ The validator uses `re.split(r'\n## ', ...)` to split sections — not `split("#
 ## Test setup note
 
 pytest is at `.venv/bin/pytest` — run `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` if the venv is missing. The Makefile uses `.venv/bin/pytest` automatically via `make test`. `test_pdf.py` requires `resume.pdf` which is gitignored and only generated in CI — all other tests pass locally.
-
----
-
-## Backlog
-- See `### tom.irish` in `~/github/claude.agent/todo.md` (the one todo list for every repo)
-
----
-
-## Specs and plans
-
-Design specs go in `docs/superpowers/specs/`, implementation plans in `docs/superpowers/plans/`. Committed to the repo, not gitignored. Same convention in every repo.
-
-Specs are the *why* and are kept. Plans are the *how, once* — prune them once implemented; the code plus the commit message is the durable record.
 
 ---
 
