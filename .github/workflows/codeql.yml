@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     # Same narrow docs-only skip as build.yml — named paths, never '*.md'.
-    paths-ignore: ['todo.md', 'CLAUDE.md', 'docs/**']
+    paths-ignore: ['CLAUDE.md', 'docs/**']
   pull_request:
     branches: [main]
   schedule:
