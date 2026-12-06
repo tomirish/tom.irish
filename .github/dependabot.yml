@@ -6,7 +6,10 @@ version: 2
 
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    # "/" covers .github/workflows/ only; the composite action in
+    # .github/actions/setup/ needs its own entry (2026-12-04, unconfirmed:
+    # check that the next Monday run opens bumps for it).
+    directories: ['/', '/.github/actions/*']
     schedule:
       interval: weekly
       day: monday
