@@ -7,9 +7,11 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     # "/" covers .github/workflows/ only; the composite action in
-    # .github/actions/setup/ needs its own entry (2026-12-04, unconfirmed:
-    # check that the next Monday run opens bumps for it).
-    directories: ['/', '/.github/actions/*']
+    # .github/actions/setup/ needs its own entry. The glob '/.github/actions/*'
+    # (2026-12-04) matched nothing: Monday 2026-12-07's run bumped the
+    # workflows' actions/cache to v6.1.0 and left the action on v5.0.5 (and
+    # setup-python v6.2.0 against v7.1.0). Named explicitly since 2026-12-08.
+    directories: ['/', '/.github/actions/setup']
     schedule:
       interval: weekly
       day: monday
