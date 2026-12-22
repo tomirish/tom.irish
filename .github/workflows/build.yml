@@ -59,7 +59,14 @@ jobs:
           exit 1
 
       - name: Audit dependencies for known vulnerabilities
-        run: pip-audit --cache-dir /tmp/pip-audit-cache
+        # GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940): a crash in Pillow's ImageMath, which nothing here
+        # uses; no fixed release on 2026-12-22. Ignored for 13.0.0 only, so any Pillow bump ends it.
+        run: |
+          ignore=()
+          if grep -qx 'Pillow==13.0.0' requirements.txt; then
+            ignore=(--ignore-vuln GHSA-rr9w-vmjp-9cg9)
+          fi
+          pip-audit --cache-dir /tmp/pip-audit-cache "${ignore[@]}"
 
       - name: Install Node dependencies
         run: npm ci
