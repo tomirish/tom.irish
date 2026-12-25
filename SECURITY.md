@@ -2,10 +2,11 @@
 
 ## Scope
 
-tom.irish is a static personal website with no backend, no user accounts, and no data collection. The attack surface is limited to:
+tom.irish is a static personal website with no user accounts and no data collection. Its only server code is one Cloudflare Pages Function that answers WebFinger requests. The attack surface is limited to:
 
 - The build pipeline (GitHub Actions, Python scripts)
-- Third-party dependencies (see `requirements.txt`)
+- The WebFinger function (`functions/`)
+- Third-party dependencies (see `requirements.txt` and `package.json`)
 - Cloudflare Pages configuration
 
 ## Supported versions

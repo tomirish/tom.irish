@@ -16,10 +16,12 @@ resume.md pushed to main
 ┌── Quality gates ────────────────────────────────────────────────────┐
 │  pip-audit                — dependency vulnerability scan           │
 │  ruff + mypy              — Python linting and type checking        │
+│  npm audit                — Node dependency vulnerability scan      │
 │  stylelint                — CSS linting                             │
 │  validate_resume.py       — resume format check                     │
 │  check_links.py           — link validation                         │
 │  pytest                   — test suite                              │
+│  node --test              — Pages Function tests                    │
 │  CodeQL                   — static analysis (non-blocking)          │
 └─────────────────────────────────────────────────────────────────────┘
         ↓
@@ -44,9 +46,10 @@ tom.irish/
 |   `-- resume.md           — the only file you edit
 |-- assets/                 — fonts and images
 |-- docs/                   — editing and customization guides
+|-- functions/              — Cloudflare Pages Function (WebFinger, for sign-in)
 |-- scripts/
 |   |-- build/              — CI scripts (validate, convert, generate HTML/PDF/OG image)
 |   `-- tools/              — manual generators (icons, photo)
 |-- tests/                  — test suite
-`-- .github/workflows/      — build + deploy + Lighthouse, CodeQL, Dependabot
+`-- .github/                — workflows (build + deploy + Lighthouse, CodeQL), Dependabot
 ```

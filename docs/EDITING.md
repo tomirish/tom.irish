@@ -294,12 +294,18 @@ Brief summary paragraph here.
 
 GitHub Actions runs the following steps in order. If any step fails, the deploy stops and **the live site is unchanged**.
 
-1. **`pip-audit`** — scans Python dependencies for known vulnerabilities
-2. **`stylelint`** — lints `src/*.css`
-3. **`validate_resume.py`** — fails fast if `resume.md` is missing a required section or has a formatting error
-4. **`check_links.py`** — verifies all URLs in `resume.md` are reachable
-5. **`convert_resume.py`** — injects content into `src/index.template.html` → produces `index.html`
-6. **`generate_pdf_browser.py`** + **`generate_share_image.py`** — run in parallel; headless Chromium renders `resume.pdf`, Pillow generates `assets/images/share.jpg` (the OG preview image)
-7. **`pytest tests/`** — verifies the generated files match expected output
-8. **Sync to `public/`** — copies `index.html`, `resume.pdf`, `robots.txt`, `sitemap.xml`, `_headers`, `404.html`, `.well-known/security.txt`, and `assets/` into the deploy directory
-9. **Wrangler** — deploys `public/` to Cloudflare Pages; site is live within a few minutes
+1. **`pip-audit`**: scans Python dependencies for known vulnerabilities
+2. **`npm ci`** + **`npm audit`**: installs and scans the Node dependencies
+3. **`stylelint`**: lints `src/*.css`
+4. **`ruff`** + **`mypy`**: lints and type-checks the Python scripts
+5. **`validate_resume.py`**: fails fast if `resume.md` is missing a required section
+6. **`check_links.py`**: verifies all URLs in `resume.md` are reachable
+7. **`convert_resume.py`**: renders `src/index.template.html` to `index.html` (and the PDF template to `resume.html`)
+8. **`generate_pdf_browser.py`** + **`generate_share_image.py`**: run in parallel. Headless Chromium renders `resume.pdf`, Pillow generates `assets/images/share.jpg` (the OG preview image)
+9. **`pytest tests/`**: verifies the generated files match expected output
+10. **`node --test`**: tests the Pages Function
+11. **Sync to `public/`**: copies `index.html`, `resume.pdf`, `robots.txt`, `sitemap.xml`, `_headers`, `404.html`, `history.html`, `.well-known/security.txt`, and `assets/` into the deploy directory
+12. **Attest**: signs build provenance for `index.html` and `resume.pdf`
+13. **Wrangler**: deploys `public/` to Cloudflare Pages. The site is live within a few minutes
+
+After the deploy, the workflow updates the README's version badge, and a separate job runs Lighthouse against the live site.

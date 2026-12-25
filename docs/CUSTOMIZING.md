@@ -69,7 +69,7 @@ First-person, plain-spoken, quietly confident. No hype, no superlatives.
 
 ## Typography
 
-Playfair Display 700 for every name and section heading — nothing else. DM Sans covers all body, UI, labels, and metadata. DM Serif Display is self-hosted but only used in generated icons, not the web layer.
+Playfair Display 700 for every name and section heading — nothing else. DM Sans covers all body, UI, labels, and metadata. DM Serif Display is only used in generated icons, not the web layer.
 
 ### Typefaces
 
@@ -79,7 +79,7 @@ Playfair Display 700 for every name and section heading — nothing else. DM San
 | Body / UI | DM Sans | 400–600 | Everything operational |
 | Icons / favicon | DM Serif Display | 400 | Used by generation scripts only — not in the web layer |
 
-All three are self-hosted in `assets/fonts/` — no external network dependency.
+Playfair Display and DM Sans are self-hosted in `assets/fonts/`. The DM Serif Display file is in `scripts/tools/`. No external network dependency.
 
 ### Type specimen
 
@@ -120,13 +120,13 @@ All three are self-hosted in `assets/fonts/` — no external network dependency.
 | Landing tagline | DM Sans | 17px | 400 | ![](https://placehold.co/16x16/333333/333333.png) `#333` |
 | Landing role | DM Sans | 16px | 500 | ![](https://placehold.co/16x16/555555/555555.png) `#555` |
 | Job company | DM Sans | 13px | 400 | ![](https://placehold.co/16x16/555555/555555.png) `#555` |
-| Job dates | DM Sans | 13px | 400 | ![](https://placehold.co/16x16/767676/767676.png) `#767676` |
+| Job dates | DM Sans | 13px | 400 | ![](https://placehold.co/16x16/666666/666666.png) `#666` |
 | Education name | DM Sans | 14px | 600 | ![](https://placehold.co/16x16/111111/111111.png) `#111` |
 | Education items | DM Sans | 13px | 400 | ![](https://placehold.co/16x16/555555/555555.png) `#555` |
 | Certifications | DM Sans | 13px | 400 | ![](https://placehold.co/16x16/333333/333333.png) `#333` |
 | Skill tags | DM Sans | 13px | 400 | ![](https://placehold.co/16x16/333333/333333.png) `#333` |
 | Skill group labels | DM Sans | 11px | 600 | ![](https://placehold.co/16x16/666666/666666.png) `#666` |
-| Contact pills | DM Sans | 12px | 400 | ![](https://placehold.co/16x16/333333/333333.png) `#333` |
+| PDF button label | DM Sans | 13px | 500 | ![](https://placehold.co/16x16/ffffff/ffffff.png) `#fff` |
 | Landing location | DM Sans | 11px | 400 | ![](https://placehold.co/16x16/666666/666666.png) `#666` |
 
 ### Line heights
@@ -145,15 +145,15 @@ One accent, warm neutrals. No gradients, no second accent, no semantic colors.
 
 ### Foreground
 
-| ![](https://placehold.co/72x44/111111/ffffff?text=Aa) | ![](https://placehold.co/72x44/333333/ffffff?text=Aa) | ![](https://placehold.co/72x44/555555/ffffff?text=Aa) | ![](https://placehold.co/72x44/666666/ffffff?text=Aa) | ![](https://placehold.co/72x44/767676/ffffff?text=Aa) | ![](https://placehold.co/72x44/9b2335/ffffff?text=Aa) |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| `#111` ink | `#333` body | `#555` secondary | `#666` muted | `#767676` dates | `#9b2335` accent |
+| ![](https://placehold.co/72x44/111111/ffffff?text=Aa) | ![](https://placehold.co/72x44/333333/ffffff?text=Aa) | ![](https://placehold.co/72x44/555555/ffffff?text=Aa) | ![](https://placehold.co/72x44/666666/ffffff?text=Aa) | ![](https://placehold.co/72x44/9b2335/ffffff?text=Aa) |
+|:---:|:---:|:---:|:---:|:---:|
+| `#111` ink | `#333` body | `#555` secondary | `#666` muted, dates | `#9b2335` accent |
 
 ### Surfaces
 
-| ![](https://placehold.co/88x44/faf9f7/555555?text=Page) | ![](https://placehold.co/88x44/edeae5/555555?text=Sidebar) | ![](https://placehold.co/88x44/ffffff/555555?text=Tags) | ![](https://placehold.co/88x44/dedad5/555555?text=Divider) | ![](https://placehold.co/88x44/eeeeee/555555?text=Rule) | ![](https://placehold.co/88x44/e0e0e0/555555?text=Border) |
+| ![](https://placehold.co/88x44/faf9f7/555555?text=Page) | ![](https://placehold.co/88x44/edeae5/555555?text=Sidebar) | ![](https://placehold.co/88x44/ffffff/555555?text=Tags) | ![](https://placehold.co/88x44/dedad5/555555?text=Divider) | ![](https://placehold.co/88x44/eeeeee/555555?text=Rule) | ![](https://placehold.co/88x44/c8c8c8/555555?text=Ring) |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| `#faf9f7` bone | `#edeae5` stone | `#ffffff` white | `#dedad5` divider | `#eee` rule | `#e0e0e0` border |
+| `#faf9f7` bone | `#edeae5` stone | `#ffffff` white | `#dedad5` divider | `#eee` rule | `#c8c8c8` icon ring |
 
 ### Light / Dark
 
@@ -167,17 +167,18 @@ Dark mode is triggered by `prefers-color-scheme: dark` or `html[data-theme="dark
 
 | Hex | Variable | Usage |
 |---|---|---|
-| <img src="https://placehold.co/24x24/9b2335/9b2335.png" style="border:1px solid white"/> `#9b2335` | `--accent` | Section headings, bullets, top borders, icon hover, PDF pill, landing separator |
+| <img src="https://placehold.co/24x24/9b2335/9b2335.png" style="border:1px solid white"/> `#9b2335` | `--accent` | Section headings, bullets, top borders, icon hover, PDF button, landing separator |
 | <img src="https://placehold.co/24x24/111111/111111.png" style="border:1px solid white"/> `#111` | `--text-1` | Names, job titles, education names |
-| <img src="https://placehold.co/24x24/333333/333333.png" style="border:1px solid white"/> `#333` | `--text-body` | Summary, bullets, skill tags |
+| <img src="https://placehold.co/24x24/333333/333333.png" style="border:1px solid white"/> `#333` | `--text-body` | Summary, bullets, skill tags, tagline |
 | <img src="https://placehold.co/24x24/555555/555555.png" style="border:1px solid white"/> `#555` | `--text-2` | Job company, landing role, education items |
-| <img src="https://placehold.co/24x24/666666/666666.png" style="border:1px solid white"/> `#666` | `--text-3` | Tagline, landing location, skill group labels |
-| <img src="https://placehold.co/24x24/767676/767676.png" style="border:1px solid white"/> `#767676` | `--text-dates` | Job dates |
+| <img src="https://placehold.co/24x24/666666/666666.png" style="border:1px solid white"/> `#666` | `--text-3` | Landing location, skill group labels, theme toggle |
+| <img src="https://placehold.co/24x24/666666/666666.png" style="border:1px solid white"/> `#666` | `--text-dates` | Job dates |
 | <img src="https://placehold.co/24x24/faf9f7/faf9f7.png" style="border:1px solid white"/> `#faf9f7` | `--bg` | Page background — warm off-white |
 | <img src="https://placehold.co/24x24/edeae5/edeae5.png" style="border:1px solid white"/> `#edeae5` | `--bg-sidebar` | Resume sidebar — warm stone |
 | <img src="https://placehold.co/24x24/dedad5/dedad5.png" style="border:1px solid white"/> `#dedad5` | `--border-mid` | Divider between main column and sidebar |
 | <img src="https://placehold.co/24x24/eeeeee/eeeeee.png" style="border:1px solid white"/> `#eee` | `--border-sm` | Section rules, job separators |
-| <img src="https://placehold.co/24x24/e0e0e0/e0e0e0.png" style="border:1px solid white"/> `#e0e0e0` | `--border` | Contact pill borders, icon-link rings |
+| <img src="https://placehold.co/24x24/e0e0e0/e0e0e0.png" style="border:1px solid white"/> `#e0e0e0` | `--border` | Defined, not used at present |
+| <img src="https://placehold.co/24x24/c8c8c8/c8c8c8.png" style="border:1px solid white"/> `#c8c8c8` | `--border-icon` | Icon link rings |
 
 ### Dark mode tokens
 
@@ -196,6 +197,7 @@ Dark mode is triggered by `prefers-color-scheme: dark` or `html[data-theme="dark
 | <img src="https://placehold.co/24x24/484848/484848.png" style="border:1px solid white"/> `#484848` | `--border` | |
 | <img src="https://placehold.co/24x24/363636/363636.png" style="border:1px solid white"/> `#363636` | `--border-sm` | |
 | <img src="https://placehold.co/24x24/383634/383634.png" style="border:1px solid white"/> `#383634` | `--border-mid` | |
+| <img src="https://placehold.co/24x24/585858/585858.png" style="border:1px solid white"/> `#585858` | `--border-icon` | Icon link rings |
 
 ---
 
@@ -217,7 +219,7 @@ Three tiers, all soft black — never colored. No inner shadows, no colored glow
 <td align="center" style="padding:28px 16px">
   <div style="box-shadow:0 2px 8px rgba(0,0,0,0.04);border:1px solid #f0eeeb">
     <div style="height:3px;background:#9b2335"></div>
-    <div style="padding:10px 16px;font-size:12px;color:#555;background:#faf9f7">Tom Irish &nbsp;&nbsp;&nbsp; ← Home &nbsp; ↓ PDF</div>
+    <div style="padding:10px 16px;font-size:12px;color:#555;background:#faf9f7">Tom Irish &nbsp;&nbsp;&nbsp; PDF</div>
   </div>
   <div style="margin-top:14px;font-size:12px;font-weight:600;color:#333">Sticky header</div>
   <div style="margin-top:3px;font-size:11px;color:#999;font-family:monospace">0 2px 8px rgba(0,0,0,0.04)</div>
@@ -301,10 +303,10 @@ Key dimensions used across both views.
 
 | Element | Value | Notes |
 |---|---|---|
-| Icon link circle | 38×38px | 34×34px on mobile (≤470px) |
-| Icon SVG | 18×18px | |
-| Contact pill border-radius | 12px | |
-| Contact pill padding | `4px 13px` | |
+| Icon link circle | 38×38px | 34×34px on mobile (≤380px) |
+| Icon SVG | 18×18px | 16×16px at ≤380px |
+| PDF button border-radius | 19px | |
+| PDF button padding | `0 14px 0 10px` | |
 | Skill tag border-radius | 10px | |
 | Skill tag padding | `4px 11px` | |
 
@@ -320,28 +322,22 @@ Key dimensions used across both views.
   <div style="font-size:14px;color:#333"><span style="color:#9b2335">›</span>&nbsp;Reduced infrastructure cost by $465K, a 38.4% reduction year over year.</div>
 </td></tr>
 <tr><td style="padding:16px 24px">
-  <span style="border:1px solid #e0e0e0;border-radius:12px;padding:4px 13px;font-size:12px;color:#333">← Home</span>
-  &ensp;
-  <span style="border:1px solid #9b2335;border-radius:12px;padding:4px 13px;font-size:12px;color:#9b2335">↓ PDF</span>
+  <span style="background:#9b2335;border-radius:19px;padding:8px 14px;font-size:13px;color:#ffffff">PDF</span>
   &emsp;
   <span style="border:1px solid #eee;border-radius:10px;padding:4px 11px;font-size:13px;color:#333">Python</span>&thinsp;<span style="border:1px solid #eee;border-radius:10px;padding:4px 11px;font-size:13px;color:#333">Kubernetes</span>&thinsp;<span style="border:1px solid #eee;border-radius:10px;padding:4px 11px;font-size:13px;color:#333">Terraform</span>
 </td></tr>
 </table>
 
-### Icon Links (landing)
+### Icon Links
 
-38×38px circles, `1.5px solid #e0e0e0`, 18×18px SVG icons.
-- Default: ![](https://placehold.co/16x16/555555/555555.png) `#555` icon, ![](https://placehold.co/16x16/e0e0e0/e0e0e0.png) `#e0e0e0` border
+38×38px circles, `1.5px solid #c8c8c8`, 18×18px SVG icons.
+- Default: ![](https://placehold.co/16x16/555555/555555.png) `#555` icon, ![](https://placehold.co/16x16/c8c8c8/c8c8c8.png) `#c8c8c8` border
 - Hover: ![](https://placehold.co/16x16/9b2335/9b2335.png) `#9b2335` icon and border
 - Primary (resume button): ![](https://placehold.co/16x16/9b2335/9b2335.png) `#9b2335` fill, white icon, pill shape
 
-### Contact Pills (resume header)
+### Resume Header Links
 
-`border-radius: 12px`, `1px solid #e0e0e0`, `4px 13px` padding.
-- Default: ![](https://placehold.co/16x16/333333/333333.png) `#333` text
-- Hover: ![](https://placehold.co/16x16/9b2335/9b2335.png) `#9b2335` text and border
-- `← Home` pill: `font-weight: 500`
-- `↓ PDF` pill: crimson text and border; hover inverts to white text on crimson fill
+The resume header uses the same icon links: Home, Email, LinkedIn and GitHub, then the primary button labelled "PDF".
 
 ### Section Headings
 
@@ -367,7 +363,7 @@ Inline SVG, 24×24 viewBox, `currentColor`. No icon font, no CDN library.
 
 Brand marks read as glyphs; UI affordances read as line drawings. Don't mix strokes into the brand set or fills into the UI set.
 
-**Unicode glyphs in use:** `›` as bullet marker, `←` and `↓` in contact pill labels.
+**Unicode glyphs in use:** `›` as bullet marker.
 
 If adding a new brand icon, [Simple Icons](https://simpleicons.org/) matches the solid-fill aesthetic.
 
@@ -378,7 +374,7 @@ If adding a new brand icon, [Simple Icons](https://simpleicons.org/) matches the
 | Breakpoint | Changes |
 |---|---|
 | `≤ 767px` | Landing stacks vertically (photo 140px, name 44px, text centered); resume body switches to single column; sidebar loses background, gets top border |
-| `≤ 470px` | Resume photo hidden; resume name 18px; icon links 34px; contact pill padding tightens |
+| `≤ 380px` | Resume photo hidden; resume name 18px; icon links 34px |
 
 ---
 
@@ -386,7 +382,7 @@ If adding a new brand icon, [Simple Icons](https://simpleicons.org/) matches the
 
 ### Contrast
 
-The palette targets WCAG AA (4.5:1 for normal text, 3:1 for large text). `#767676` on `#faf9f7` is the minimum-contrast pairing in the design — used only for job dates. If you lighten the page background or darken dates further, verify the new pair with a contrast checker. All other foreground/background combinations exceed AA.
+The palette targets WCAG AA (4.5:1 for normal text, 3:1 for large text). `#666` is the lightest text colour in the web layer, used for job dates and muted text. The PDF uses `#767676` for job dates on white. If you change a background or text colour, verify the new pair with a contrast checker.
 
 In dark mode, `--accent-text` (![](https://placehold.co/16x16/e0506a/e0506a.png) `#e0506a`) is used for text specifically because `--accent` (![](https://placehold.co/16x16/c4394e/c4394e.png) `#c4394e`) doesn't meet AA contrast on the dark background — don't swap them.
 
@@ -402,7 +398,7 @@ All entrance animations respect `prefers-reduced-motion: reduce` — see [Animat
 
 ## PDF layer
 
-The PDF is rendered by headless Chromium from `resume.template.html` + `assets/pdf.css`. It shares the palette and typefaces with the web layer but runs on a tighter scale. Fonts are self-hosted (woff2 files in `assets/fonts/`) — no network dependency at render time.
+The PDF is rendered by headless Chromium from `resume.template.html` + `src/pdf.css`. It shares the palette and typefaces with the web layer but runs on a tighter scale. Fonts are self-hosted (woff2 files in `assets/fonts/`) — no network dependency at render time.
 
 ### Page setup
 
@@ -436,7 +432,8 @@ The PDF uses smaller sizes than the web layer to fit a single page.
 | Section headings | 13px | 700 |
 | Job title | 12px | 700 |
 | Body (summary, bullets) | 10.5px | 400 |
-| Job company / education items | 10px | 400 |
+| Job company | 10px | 400 |
+| Education items | 10.5px | 400 |
 | Job dates | 10px | 400 |
 | Contact line | 10px | 400 |
 

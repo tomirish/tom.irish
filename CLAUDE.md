@@ -27,9 +27,10 @@ deploy alerts, so no need to babysit a push). How we work in general is in the n
 
 Personal website and resume for Tom Irish at [tom.irish](https://tom.irish).
 
-The single source of truth is `resume.md`. Every push to `main` triggers a GitHub Actions workflow that:
+The single source of truth is `resume.md`. A push to `main` triggers a GitHub Actions workflow (not when
+only `CLAUDE.md` or `docs/**` changed) that:
 1. Validates `resume.md` format
-2. Converts it to `index.html` (using BeautifulSoup to update specific elements by ID)
+2. Converts it to `index.html` (rendering a Jinja2 template)
 3. Generates `resume.pdf` (headless Chromium via Playwright)
 4. Deploys directly to Cloudflare Pages via Wrangler
 
@@ -41,7 +42,7 @@ The single source of truth is `resume.md`. Every push to `main` triggers a GitHu
 # Or use make — wraps all of the below:
 make validate   # validate src/resume.md
 make build      # validate + convert to index.html
-make test       # run pytest
+make test       # run pytest and the Pages Function tests (node --test)
 make pdf        # generate resume.pdf
 make all        # validate + build + test
 make lint       # ruff check (scripts/, tests/) + mypy type-check (scripts/)
@@ -99,7 +100,7 @@ Local `[]` and `{}` variables inside a function typed to return `dict[str, Any]`
 Use `Image.Resampling.LANCZOS` not `Image.LANCZOS` — the latter has no type stub. Avoid `img.save(path, **kwargs)` — pass `format=` explicitly: `img.save(path, format="WEBP", quality=90)`.
 
 ### HTML structure dependency
-`convert_resume.py` reads `src/index.template.html`, injects resume content AND the contents of `src/main.css` (as `{{ main_css | safe }}`), and writes `index.html`. If `src/index.template.html` is modified and an expected ID is removed, the script will exit with a clear error. The required IDs are listed in `validate_html_structure()` in that script.
+`convert_resume.py` reads `src/index.template.html`, injects resume content AND the contents of `src/main.css` (as `{{ main_css | safe }}`), and writes `index.html`. The script does not check the template's IDs. `tests/test_assets.py` checks that the template keeps `id="home"`, `id="resume"` and the key Jinja variables.
 
 ### CSS inlining
 `src/main.css` is injected inline into `index.html` at build time to eliminate render-blocking CSS. Font paths in `main.css` must use absolute paths (`/assets/fonts/`) not relative ones (`fonts/`) — relative paths resolve from `src/` when the file is external but from the root when inlined.
@@ -231,14 +232,7 @@ Every build injects the commit SHA and UTC timestamp into `index.html` as two me
 
 These are invisible to visitors but queryable via the browser console (`document.querySelector('meta[name="build-sha"]').content`) or by parsing the live page source.
 
-**Verifying the committed file** (most reliable):
-
-```bash
-git pull --no-rebase origin main
-grep 'build-sha\|build-time' index.html
-```
-
-**Verifying the live site** (curl approach we use in practice):
+**Verifying the live site** (`index.html` is gitignored, so there is no committed copy to check):
 
 ```bash
 curl -s https://tom.irish/ | python3 -c "
@@ -259,7 +253,7 @@ Wrangler deploying successfully = site is live. The SHA in `index.html` reflects
 
 ## Deployment
 
-- Hosted on Cloudflare Pages, deployed via GitHub Actions + Wrangler on every push to main
+- Hosted on Cloudflare Pages, deployed via GitHub Actions + Wrangler on a push to main (pushes that change only `CLAUDE.md` or `docs/**` are skipped)
 - HTTPS handled by Cloudflare
 - `src/.well-known/security.txt` — the `Expires` field must be updated annually (currently set to 2027-05-05)
 - `GIST_TOKEN` secret — classic PAT with `gist` scope, stored in password vault; used by `build.yml` (the version badge, and the `lighthouse` job's `scores.json` in Gist `cfcbef4e90b3367512488562c649334e`, which the RPi reads for the TOM.IRISH dashboard; that gist's old `lighthouse.json` badge file is no longer written)
@@ -284,10 +278,10 @@ live site against the latest commit — see the Build verification section above
 ## Security
 
 ### Automated scanning
-- **CodeQL** (`.github/workflows/codeql.yml`) — static analysis of Python scripts; runs on every push to main and weekly on Saturdays. Results in GitHub Security → Code scanning alerts. Does not block pushes.
-- **Dependabot** (`.github/dependabot.yml`) — opens PRs weekly (Mondays) for outdated GitHub Actions, pip and npm dependencies. GitHub auto-merge is off; the weekly PR review routine merges routine bumps once CI is green (see Branching).
+- **CodeQL** (`.github/workflows/codeql.yml`) — static analysis of Python scripts; runs on pushes to main (same docs-only skip as the build), on pull requests and weekly on Saturdays. Results in GitHub Security → Code scanning alerts. Does not block pushes.
+- **Dependabot** (`.github/dependabot.yml`) — opens PRs weekly (Mondays) for outdated GitHub Actions, pip and npm dependencies. The repository setting allows GitHub auto-merge, but no workflow turns it on; the weekly PR review routine merges routine bumps once CI is green (see Branching).
 - **pip-audit** — runs in CI on every build; catches known CVEs in pinned Python dependencies. Separate from CodeQL (which analyzes your code, not your deps). Dependabot security updates are enabled, but GitHub's advisory database can lag the source pip-audit uses — on 2026-08-08 pip-audit caught pypdf CVE-2026-71852/71870 and no Dependabot PR was ever opened. Treat a red pip-audit step in CI as the real signal. With no fixed release and no use of the flawed code here, ignore that one advisory for the exact pinned version, as the step does for Pillow 13.0.0, and delete the lines once the bump lands.
-- **npm audit** — runs in CI on every build, covering the npm tree (stylelint and its dev dependencies). Added 2026-10-26 once the last open finding (braces GHSA-vfj7-8cjw-p6xm) was withdrawn; its findings are re-emitted as `::error` annotations like pip-audit's.
+- **npm audit** — runs in CI on every build, covering the npm tree (stylelint and its dev dependencies). Added 2026-10-26 once the last open finding (braces GHSA-vfj7-8cjw-p6xm) was withdrawn.
 
 ### Vulnerability reporting
 `SECURITY.md` is in the repo root. It directs reporters to GitHub's private vulnerability reporting (already enabled on the repo). Do not add an email address to it.
@@ -300,9 +294,9 @@ GitHub Issues are deliberately disabled on this repo — don't try to open one, 
 
 ---
 
-## CI: Playwright `--with-deps`
+## CI: Playwright install
 
-`playwright install --with-deps chromium` re-runs apt install on every build even on cache hit (~3.5 min on slow runners). The optimization of skipping `--with-deps` on cache hits was considered and rejected — it relies on the runner image having deps pre-installed rather than Playwright managing them explicitly, which cuts a corner. Leave it as is; slow runners are the exception, not a systematic problem.
+`build.yml` runs `playwright install chromium` without `--with-deps` (since 2026-11-06). On the runner image that flag only added font packages, and their apt download made run times swing. Chromium's libraries ship with the image. If one goes missing, the PDF step fails and nothing deploys.
 
 ---
 
